@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Dimas Pratama</title>
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Elemen Audio -->
+    <audio id="musik-latar" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Bar Kontrol Melayang (Tema & Musik) -->
+    <div class="bar-kontrol">
+        <button id="btn-tema" class="kontrol-btn" onclick="toggleTema()">
+            ☀️ Mode Terang
+        </button>
+        <button id="btn-musik" class="kontrol-btn" onclick="toggleMusik()">
+            🎵 Putar Musik
+        </button>
+    </div>
+
+    <div class="container">
+
+        <!-- ================= HALAMAN 1: PROFIL ================= -->
+        <div id="halaman-1" class="halaman aktif">
+            <div class="profil-header">
+                <img src="https://i.ibb.co.com/Q301Q6jr/IMG-E7122.jpg" alt="Foto Dimas Pratama" class="foto-profil animasi-melayang">
+                
+                <h1>Dimas Pratama</h1>
+                
+                <p class="subjudul">
+                    <span id="teks-ketik"></span><span class="kursor">&nbsp;</span>
+                </p>
+
+                <div id="area-biodata" class="konten-lanjutan">
+                    <div class="biodata">
+                        <p><strong>Nama</strong>: Dimas Pratama</p>
+                        <p><strong>Domisili</strong>: Bontang, Kalimantan Timur</p>
+                        <p><strong>Kampus</strong>: Sekolah Tinggi Teknologi Bontang</p>
+                        <p><strong>Instagram</strong>: <a href="https://instagram.com/dimass.tamaaa" target="_blank" class="link-sosmed">@dimass.tamaaa</a></p>
+                    </div>
+
+                    <div class="tombol-grup">
+                        <a href="https://instagram.com/dimass.tamaaa" target="_blank" class="btn-ig">
+                            Instagram
+                        </a>
+                        <button class="nav-btn" onclick="bukaHalaman('halaman-2', true)">Lihat Karya &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 2: KARYA & GALERI ================= -->
+        <div id="halaman-2" class="halaman">
+            <h2 class="animasi-item" style="--urutan: 1;">Karya & Pengalaman</h2>
+
+            <div class="daftar-karya">
+                <div class="kartu-info animasi-item" style="--urutan: 2;">
+                    <img src="https://placehold.co/600x260/0f172a/38bdf8?text=Preview+Aplikasi+Kasir+Python" alt="Aplikasi Kasir" class="gambar-karya">
+                    <div class="isi-kartu">
+                        <h3>Aplikasi Kasir Desktop (Python & SQLite)</h3>
+                        <p>Membuat aplikasi GUI berbasis OOP menggunakan Tkinter dan database SQLite.</p>
+                    </div>
+                </div>
+
+                <div class="kartu-info animasi-item" style="--urutan: 3;">
+                    <img src="https://placehold.co/600x260/0f172a/38bdf8?text=Preview+Desain+Jersey+2D" alt="Desain Jersey" class="gambar-karya">
+                    <div class="isi-kartu">
+                        <h3>Desain Jersey & Kit 2D</h3>
+                        <p>Merancang berbagai konsep kostum sepak bola klub lokal maupun tim nasional.</p>
+                    </div>
+                </div>
+
+                <div class="kartu-info animasi-item" style="--urutan: 4;">
+                    <img src="https://placehold.co/600x260/0f172a/38bdf8?text=Diagram+EER+MySQL+Workbench" alt="Basis Data MySQL" class="gambar-karya">
+                    <div class="isi-kartu">
+                        <h3>Basis Data MySQL</h3>
+                        <p>Perancangan diagram EER dan pengelolaan query SQL menggunakan MySQL Workbench.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tombol-grup animasi-item" style="--urutan: 5;">
+                <button class="nav-btn sekunder" onclick="bukaHalaman('halaman-1')">&larr; Kembali ke Profil</button>
+                <button class="nav-btn" onclick="bukaHalaman('halaman-3')">Info Kontak &rarr;</button>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 3: KONTAK & FORM ================= -->
+        <div id="halaman-3" class="halaman">
+            <h2 class="animasi-item" style="--urutan: 1;">Hubungi Saya</h2>
+            <p class="teks-pengantar animasi-item" style="--urutan: 2;">Silakan hubungi saya melalui platform berikut atau kirim pesan langsung:</p>
+
+            <div class="biodata animasi-item" style="--urutan: 3;">
+                <p><strong>Instagram</strong>: <a href="https://instagram.com/dimass.tamaaa" target="_blank" class="link-sosmed">@dimass.tamaaa</a></p>
+                <p><strong>GitHub</strong>: <a href="https://github.com/Tukanghackskm" target="_blank" class="link-sosmed">github.com/Tukanghackskm</a></p>
+                <p><strong>Email</strong>: dimastama330@gmail.com</p>
+            </div>
+
+            <!-- Form Kontak Langsung -->
+            <form id="form-kontak" class="form-kontak animasi-item" style="--urutan: 4;" onsubmit="kirimPesan(event)">
+                <input type="text" id="input-nama" placeholder="Nama kamu..." required>
+                <textarea id="input-pesan" rows="3" placeholder="Tulis pesan untuk Dimas..." required></textarea>
+                <button type="submit" class="nav-btn btn-penuh">Kirim Pesan via Email ✉️</button>
+            </form>
+
+            <div class="tombol-grup animasi-item" style="--urutan: 5;">
+                <button class="nav-btn sekunder" onclick="bukaHalaman('halaman-2')">&larr; Sebelumnya</button>
+                <button class="nav-btn" onclick="bukaHalaman('halaman-1')">Ke Awal (Profil)</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+/* Variabel Warna (Default: Mode Gelap) */
+:root {
+    --bg-body: #0f172a;
+    --bg-container: #1e293b;
+    --bg-kartu: #0f172a;
+    --teks-utama: #f8fafc;
+    --teks-sekunder: #cbd5e1;
+    --teks-redup: #94a3b8;
+    --aksen: #38bdf8;
+    --aksen-hover: #0284c7;
+    --border-warna: #334155;
+    --bayangan: rgba(0, 0, 0, 0.4);
+}
+
+/* Variabel Warna untuk Mode Terang */
+body.light-mode {
+    --bg-body: #f1f5f9;
+    --bg-container: #ffffff;
+    --bg-kartu: #f8fafc;
+    --teks-utama: #0f172a;
+    --teks-sekunder: #334155;
+    --teks-redup: #64748b;
+    --aksen: #0284c7;
+    --aksen-hover: #0369a1;
+    --border-warna: #cbd5e1;
+    --bayangan: rgba(15, 23, 42, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--teks-utama);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 20px 30px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Bar Tombol Melayang (Tema & Musik) */
+.bar-kontrol {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.kontrol-btn {
+    pointer-events: auto;
+    background-color: var(--bg-container);
+    border: 1px solid var(--aksen);
+    color: var(--aksen);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--bayangan);
+    transition: all 0.3s ease;
+}
+
+.kontrol-btn:hover {
+    background-color: var(--aksen);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Wadah Utama */
+.container {
+    background-color: var(--bg-container);
+    border: 1px solid var(--border-warna);
+    border-radius: 16px;
+    max-width: 650px;
+    width: 100%;
+    padding: 36px 28px;
+    box-shadow: 0 10px 25px var(--bayangan);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Transisi Halaman */
+.halaman {
+    display: none;
+}
+
+.halaman.aktif {
+    display: block;
+    animation: masukHalaman 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes masukHalaman {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Animasi Elemen Berurutan (Stagger) */
+.halaman.aktif .animasi-item {
+    opacity: 0;
+    animation: munculBerurutan 0.5s ease forwards;
+    animation-delay: calc(var(--urutan) * 0.1s);
+}
+
+@keyframes munculBerurutan {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Halaman 1: Profil */
+.profil-header {
+    text-align: center;
+}
+
+.foto-profil {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--aksen);
+    margin-bottom: 16px;
+    background-color: var(--border-warna);
+    box-shadow: 0 6px 18px var(--bayangan);
+}
+
+.animasi-melayang {
+    animation: melayang 3.5s ease-in-out infinite;
+}
+
+@keyframes melayang {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+h1 {
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+
+.subjudul {
+    color: var(--aksen);
+    font-weight: 600;
+    margin-bottom: 20px;
+    min-height: 24px;
+}
+
+.kursor {
+    display: inline-block;
+    width: 2px;
+    background-color: var(--aksen);
+    animation: kedip 0.7s infinite;
+    margin-left: 3px;
+}
+
+@keyframes kedip {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.konten-lanjutan {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.6s ease;
+    pointer-events: none;
+}
+
+.konten-lanjutan.tampil {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Kotak Biodata */
+.biodata {
+    background-color: var(--bg-kartu);
+    padding: 18px 20px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-warna);
+    transition: background-color 0.4s ease;
+}
+
+.biodata p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--teks-sekunder);
+    word-break: break-word;
+}
+
+.biodata p:last-child {
+    margin-bottom: 0;
+}
+
+.biodata strong {
+    color: var(--aksen);
+    display: inline-block;
+    width: 105px;
+}
+
+.link-sosmed {
+    color: var(--aksen);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-sosmed:hover {
+    text-decoration: underline;
+}
+
+/* Halaman 2: Kartu Karya & Galeri */
+h2 {
+    color: var(--aksen);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-warna);
+    padding-bottom: 10px;
+}
+
+.daftar-karya {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.kartu-info {
+    background-color: var(--bg-kartu);
+    border-radius: 10px;
+    border: 1px solid var(--border-warna);
+    border-left: 4px solid var(--aksen);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kartu-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px var(--bayangan);
+}
+
+.gambar-karya {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border-warna);
+}
+
+.isi-kartu {
+    padding: 14px 16px;
+}
+
+.isi-kartu h3 {
+    font-size: 1.05rem;
+    margin-bottom: 5px;
+}
+
+.isi-kartu p {
+    font-size: 0.9rem;
+    color: var(--teks-redup);
+}
+
+/* Halaman 3: Form Kontak */
+.teks-pengantar {
+    color: var(--teks-sekunder);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.form-kontak {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-kontak input,
+.form-kontak textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-warna);
+    background-color: var(--bg-kartu);
+    color: var(--teks-utama);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-kontak input:focus,
+.form-kontak textarea:focus {
+    border-color: var(--aksen);
+}
+
+/* Tombol Navigasi */
+.tombol-grup {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button.nav-btn, .btn-ig {
+    background-color: var(--aksen);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button.nav-btn:hover {
+    background-color: var(--aksen-hover);
+    transform: translateY(-2px);
+}
+
+.btn-penuh {
+    width: 100%;
+}
+
+.btn-ig {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.btn-ig:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
+button.sekunder {
+    background-color: var(--border-warna);
+    color: var(--teks-utama);
+}
+
+button.sekunder:hover {
+    opacity: 0.85;
+}
+
+/* Responsif untuk Layar HP (Mobile) */
+@media (max-width: 520px) {
+    body {
+        padding: 68px 14px 20px;
+    }
+
+    .bar-kontrol {
+        top: 12px;
+        left: 14px;
+        right: 14px;
+    }
+
+    .kontrol-btn {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+    }
+
+    .container {
+        padding: 26px 18px;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    .foto-profil {
+        width: 115px;
+        height: 115px;
+    }
+
+    .biodata strong {
+        display: block;
+        width: auto;
+        margin-bottom: 2px;
+    }
+
+    .tombol-grup {
+        flex-direction: column;
+    }
+
+    button.nav-btn, .btn-ig {
+        width: 100%;
+    }
+}
